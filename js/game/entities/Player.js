@@ -20,9 +20,12 @@ export default class Player {
     this.hasDoubleJumped = false;
     this.animTimer = 0;
     this.animFrame = 0;
+    this.didDoubleJump = false;
   }
 
   update(input, collisionRects) {
+    this.didDoubleJump = false;
+
     // Horizontal movement
     this.vx = 0;
     if (input.left) {
@@ -44,6 +47,7 @@ export default class Player {
       } else if (this.canDoubleJump && !this.hasDoubleJumped) {
         this.vy = PLAYER_JUMP * 0.85;
         this.hasDoubleJumped = true;
+        this.didDoubleJump = true;
       }
     }
 

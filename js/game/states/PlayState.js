@@ -59,6 +59,13 @@ export default class PlayState {
     // Update player
     this.player.update(input, this.collisionRects);
 
+    // Double jump particles
+    if (this.player.didDoubleJump) {
+      const sx = this.player.x + this.player.w / 2 - this.camera.x;
+      const sy = this.player.y + this.player.h - this.camera.y;
+      this.particles.emit(sx, sy, 8, ['#aaaaaa', '#888888', '#cccccc']);
+    }
+
     // Check gem collection
     for (const gem of this.gems) {
       gem.update();
